@@ -29,7 +29,7 @@ def is_silent(audio: np.ndarray) -> bool:
     return np.abs(audio).mean() < THRESHOLD
 
 print("Loading Whisper model...")
-model = WhisperModel("tiny", compute_type="int8")
+model = WhisperModel("base", compute_type="int8")
 print("Model loaded. Listening for commands...")
 print("Say: pause, play, rewind, mute, unmute\n")
 
