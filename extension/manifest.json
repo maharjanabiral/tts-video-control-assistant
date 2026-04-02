@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "TTS Assistant",
+  "version": "1.0",
+  "description": "Control Netflix/streaming via voice commands",
+  "permissions": ["activeTab"],
+  "host_permissions": [
+    "http://localhost:8000/*",
+    "*://*.netflix.com/*",
+    "*://*.youtube.com/*",
+    "*://*.primevideo.com/*",
+    "*://*.disneyplus.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.netflix.com/*",
+        "*://*.youtube.com/*",
+        "*://*.primevideo.com/*",
+        "*://*.disneyplus.com/*"
+      ],
+      "js": ["dist/content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
